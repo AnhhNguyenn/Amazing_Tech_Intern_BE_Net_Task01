@@ -15,7 +15,7 @@ namespace XuongMay.Repositories.CRepository
 
         public async Task<User?> GetUserByEmailAsync(string email)
         {
-            return await _context.Users
+            return await _context.Users.AsNoTracking()
                 .Include(u => u.IdRoleNavigation) // Để truy cập Role khi xác thực
                 .FirstOrDefaultAsync(u => u.Email == email);
         }
@@ -29,13 +29,14 @@ namespace XuongMay.Repositories.CRepository
         // lấy tất cả User
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            return await _context.Users.ToListAsync();
+            return await _context.Users.AsNoTracking().ToListAsync();
         }
 
         // lấy User theo id
         public async Task<User?> GetUserByIdAsync(Guid id)
         {
-            return await _context.Users.FindAsync(id);
+            return await _context.Users.AsNoTracking()
+                .FirstOrDefaultAsync(u => u.IdUser == id);
         }
 
         // sửa người dùng
